@@ -1,0 +1,464 @@
+[
+    {
+        "id": "msg_001",
+        "timestamp": "2023-10-27T10:00:00Z",
+        "role": "consultant",
+        "text": "Hi there! Thanks for taking the time to set up your profile. I'm going to ask you a series of questions to get to know you and what you're looking for. There are no wrong answers, just be as honest as you can. Let's start simple. Where are you located?"
+    },
+    {
+        "id": "msg_002",
+        "timestamp": "2023-10-27T10:00:15Z",
+        "role": "user",
+        "text": "I'm down in southeast Austin."
+    },
+    {
+        "id": "msg_003",
+        "timestamp": "2023-10-27T10:00:22Z",
+        "role": "consultant",
+        "text": "Great, southeast Austin. What year were you born?"
+    },
+    {
+        "id": "msg_004",
+        "timestamp": "2023-10-27T10:00:30Z",
+        "role": "user",
+        "text": "1991."
+    },
+    {
+        "id": "msg_005",
+        "timestamp": "2023-10-27T10:00:35Z",
+        "role": "consultant",
+        "text": "And your sex and gender?"
+    },
+    {
+        "id": "msg_006",
+        "timestamp": "2023-10-27T10:00:45Z",
+        "role": "user",
+        "text": "Male, and I identify as a man."
+    },
+    {
+        "id": "msg_007",
+        "timestamp": "2023-10-27T10:00:52Z",
+        "role": "consultant",
+        "text": "Thanks. What's your current relationship status?"
+    },
+    {
+        "id": "msg_008",
+        "timestamp": "2023-10-27T10:01:05Z",
+        "role": "user",
+        "text": "I just got divorced a few months ago, so I'm single again."
+    },
+    {
+        "id": "msg_009",
+        "timestamp": "2023-10-27T10:01:15Z",
+        "role": "consultant",
+        "text": "Understood. Are you looking for a monogamous relationship, or something more open?"
+    },
+    {
+        "id": "msg_010",
+        "timestamp": "2023-10-27T10:01:25Z",
+        "role": "user",
+        "text": "Definitely monogamous. I'm old school like that."
+    },
+    {
+        "id": "msg_011",
+        "timestamp": "2023-10-27T10:01:32Z",
+        "role": "consultant",
+        "text": "And what are you looking for overall? Marriage, a long-term thing, or something more casual right now?"
+    },
+    {
+        "id": "msg_012",
+        "timestamp": "2023-10-27T10:01:45Z",
+        "role": "user",
+        "text": "I'd say long-term, but honestly I'm open to short-term too if the vibe is right. Not really looking for just a casual hookup though."
+    },
+    {
+        "id": "msg_013",
+        "timestamp": "2023-10-27T10:02:00Z",
+        "role": "consultant",
+        "text": "Makes sense. Do you have any kids?"
+    },
+    {
+        "id": "msg_014",
+        "timestamp": "2023-10-27T10:02:10Z",
+        "role": "user",
+        "text": "Yeah, I have one kid."
+    },
+    {
+        "id": "msg_015",
+        "timestamp": "2023-10-27T10:02:15Z",
+        "role": "consultant",
+        "text": "Do you want more children in the future?"
+    },
+    {
+        "id": "msg_016",
+        "timestamp": "2023-10-27T10:02:25Z",
+        "role": "user",
+        "text": "Oh yeah, I want a big family. A lot of kids."
+    },
+    {
+        "id": "msg_017",
+        "timestamp": "2023-10-27T10:02:32Z",
+        "role": "consultant",
+        "text": "When you say a lot, what number are you thinking? Two? Three? More?"
+    },
+    {
+        "id": "msg_018",
+        "timestamp": "2023-10-27T10:02:45Z",
+        "role": "user",
+        "text": "Let's say two to four more. I'd be happy with that."
+    },
+    {
+        "id": "msg_019",
+        "timestamp": "2023-10-27T10:02:55Z",
+        "role": "consultant",
+        "text": "Perfect. Now let's talk about what you're looking for in a partner. How far away are you willing to look?"
+    },
+    {
+        "id": "msg_020",
+        "timestamp": "2023-10-27T10:03:10Z",
+        "role": "user",
+        "text": "I don't want to drive too far. Maybe 20 miles?"
+    },
+    {
+        "id": "msg_021",
+        "timestamp": "2023-10-27T10:03:20Z",
+        "role": "consultant",
+        "text": "20 miles is about 32 kilometers. I'll set your max distance to 32,000 meters. What age range are you interested in?"
+    },
+    {
+        "id": "msg_022",
+        "timestamp": "2023-10-27T10:03:35Z",
+        "role": "user",
+        "text": "I usually date women, maybe 27 to 35."
+    },
+    {
+        "id": "msg_023",
+        "timestamp": "2023-10-27T10:03:45Z",
+        "role": "consultant",
+        "text": "Got it. So female partners, identifying as women, born between 1988 and 1996. What relationship status should they have?"
+    },
+    {
+        "id": "msg_024",
+        "timestamp": "2023-10-27T10:04:00Z",
+        "role": "user",
+        "text": "Single, obviously. Or maybe divorced too, that's fine. No married women."
+    },
+    {
+        "id": "msg_025",
+        "timestamp": "2023-10-27T10:04:10Z",
+        "role": "consultant",
+        "text": "Understood. And they should be looking for monogamy as well?"
+    },
+    {
+        "id": "msg_026",
+        "timestamp": "2023-10-27T10:04:20Z",
+        "role": "user",
+        "text": "Yes, definitely."
+    },
+    {
+        "id": "msg_027",
+        "timestamp": "2023-10-27T10:04:25Z",
+        "role": "consultant",
+        "text": "What about their relationship goals? Should they want long-term or short-term too?"
+    },
+    {
+        "id": "msg_028",
+        "timestamp": "2023-10-27T10:04:40Z",
+        "role": "user",
+        "text": "Long-term mainly. If they want short-term or casual, that's a no. Friendship is fine though."
+    },
+    {
+        "id": "msg_029",
+        "timestamp": "2023-10-27T10:04:50Z",
+        "role": "consultant",
+        "text": "How about kids? Should they already have kids?"
+    },
+    {
+        "id": "msg_030",
+        "timestamp": "2023-10-27T10:05:05Z",
+        "role": "user",
+        "text": "It's fine if they do, as long as they're open to having more. I want a big family, so they need to want at least a couple."
+    },
+    {
+        "id": "msg_031",
+        "timestamp": "2023-10-27T10:05:15Z",
+        "role": "consultant",
+        "text": "I'll note that they must want more children. Let's move to some details about you. How tall are you?"
+    },
+    {
+        "id": "msg_032",
+        "timestamp": "2023-10-27T10:05:30Z",
+        "role": "user",
+        "text": "5 foot 10."
+    },
+    {
+        "id": "msg_033",
+        "timestamp": "2023-10-27T10:05:35Z",
+        "role": "consultant",
+        "text": "That's about 178 cm. How would you describe your build?"
+    },
+    {
+        "id": "msg_034",
+        "timestamp": "2023-10-27T10:05:45Z",
+        "role": "user",
+        "text": "Average, I guess. Trying to get back into the gym."
+    },
+    {
+        "id": "msg_035",
+        "timestamp": "2023-10-27T10:05:55Z",
+        "role": "consultant",
+        "text": "Speaking of the gym, how often do you exercise?"
+    },
+    {
+        "id": "msg_036",
+        "timestamp": "2023-10-27T10:06:10Z",
+        "role": "user",
+        "text": "Occasionally right now. I used to go frequently though."
+    },
+    {
+        "id": "msg_037",
+        "timestamp": "2023-10-27T10:06:20Z",
+        "role": "consultant",
+        "text": "How about smoking and alcohol?"
+    },
+    {
+        "id": "msg_038",
+        "timestamp": "2023-10-27T10:06:30Z",
+        "role": "user",
+        "text": "I vape a bit, so occasional smoking. I drink socially, moderately."
+    },
+    {
+        "id": "msg_039",
+        "timestamp": "2023-10-27T10:06:40Z",
+        "role": "consultant",
+        "text": "Any recreational drug use?"
+    },
+    {
+        "id": "msg_040",
+        "timestamp": "2023-10-27T10:06:50Z",
+        "role": "user",
+        "text": "No, none of that."
+    },
+    {
+        "id": "msg_041",
+        "timestamp": "2023-10-27T10:06:55Z",
+        "role": "consultant",
+        "text": "Are you religious or spiritual at all?"
+    },
+    {
+        "id": "msg_042",
+        "timestamp": "2023-10-27T10:07:10Z",
+        "role": "user",
+        "text": "Not really. I'm agnostic, I guess. None."
+    },
+    {
+        "id": "msg_043",
+        "timestamp": "2023-10-27T10:07:20Z",
+        "role": "consultant",
+        "text": "What languages do you speak?"
+    },
+    {
+        "id": "msg_044",
+        "timestamp": "2023-10-27T10:07:30Z",
+        "role": "user",
+        "text": "English and a bit of Spanish."
+    },
+    {
+        "id": "msg_045",
+        "timestamp": "2023-10-27T10:07:35Z",
+        "role": "consultant",
+        "text": "What's your education level?"
+    },
+    {
+        "id": "msg_046",
+        "timestamp": "2023-10-27T10:07:45Z",
+        "role": "user",
+        "text": "I have a bachelor's degree."
+    },
+    {
+        "id": "msg_047",
+        "timestamp": "2023-10-27T10:07:50Z",
+        "role": "consultant",
+        "text": "And your current employment status?"
+    },
+    {
+        "id": "msg_048",
+        "timestamp": "2023-10-27T10:08:00Z",
+        "role": "user",
+        "text": "I'm self-employed. Run my own tech repair shop."
+    },
+    {
+        "id": "msg_049",
+        "timestamp": "2023-10-27T10:08:10Z",
+        "role": "consultant",
+        "text": "That's great. Is your work schedule mostly standard weekdays, or irregular?"
+    },
+    {
+        "id": "msg_050",
+        "timestamp": "2023-10-27T10:08:25Z",
+        "role": "user",
+        "text": "Mostly standard weekdays, though sometimes weekends get busy."
+    },
+    {
+        "id": "msg_051",
+        "timestamp": "2023-10-27T10:08:35Z",
+        "role": "consultant",
+        "text": "Got it. What's your housing situation like? Do you live independently?"
+    },
+    {
+        "id": "msg_052",
+        "timestamp": "2023-10-27T10:08:50Z",
+        "role": "user",
+        "text": "Yeah, I have my own apartment. Independent."
+    },
+    {
+        "id": "msg_053",
+        "timestamp": "2023-10-27T10:09:00Z",
+        "role": "consultant",
+        "text": "How would you describe your income and financial position?"
+    },
+    {
+        "id": "msg_054",
+        "timestamp": "2023-10-27T10:09:15Z",
+        "role": "user",
+        "text": "I'd say middle income, but I'm comfortable and self-supporting."
+    },
+    {
+        "id": "msg_055",
+        "timestamp": "2023-10-27T10:09:25Z",
+        "role": "consultant",
+        "text": "Do you have any pets?"
+    },
+    {
+        "id": "msg_056",
+        "timestamp": "2023-10-27T10:09:35Z",
+        "role": "user",
+        "text": "Yeah, I have a dog."
+    },
+    {
+        "id": "msg_057",
+        "timestamp": "2023-10-27T10:09:40Z",
+        "role": "consultant",
+        "text": "Are you living with your child full-time?"
+    },
+    {
+        "id": "msg_058",
+        "timestamp": "2023-10-27T10:09:50Z",
+        "role": "user",
+        "text": "No, just some of the time. Joint custody."
+    },
+    {
+        "id": "msg_059",
+        "timestamp": "2023-10-27T10:10:00Z",
+        "role": "consultant",
+        "text": "Do you have any other caregiving responsibilities?"
+    },
+    {
+        "id": "msg_060",
+        "timestamp": "2023-10-27T10:10:15Z",
+        "role": "user",
+        "text": "No, just my kid."
+    },
+    {
+        "id": "msg_061",
+        "timestamp": "2023-10-27T10:10:25Z",
+        "role": "consultant",
+        "text": "Are you willing to relocate for the right person?"
+    },
+    {
+        "id": "msg_062",
+        "timestamp": "2023-10-27T10:10:35Z",
+        "role": "user",
+        "text": "Maybe locally, but I wouldn't move out of state."
+    },
+    {
+        "id": "msg_063",
+        "timestamp": "2023-10-27T10:10:45Z",
+        "role": "consultant",
+        "text": "Understood. What are your thoughts on marriage and cohabitation? Do you want those things eventually?"
+    },
+    {
+        "id": "msg_064",
+        "timestamp": "2023-10-27T10:11:00Z",
+        "role": "user",
+        "text": "I'm open to marriage again, and I'd want to live together eventually."
+    },
+    {
+        "id": "msg_065",
+        "timestamp": "2023-10-27T10:11:10Z",
+        "role": "consultant",
+        "text": "Excellent. Let's talk about a few preferences for your partner. You mentioned you want them to want more children. Do they need to have a certain build or height?"
+    },
+    {
+        "id": "msg_066",
+        "timestamp": "2023-10-27T10:11:30Z",
+        "role": "user",
+        "text": "No, I'm open there. I care more about the person."
+    },
+    {
+        "id": "msg_067",
+        "timestamp": "2023-10-27T10:11:40Z",
+        "role": "consultant",
+        "text": "What about their drinking or smoking? Do you have any hard requirements there?"
+    },
+    {
+        "id": "msg_068",
+        "timestamp": "2023-10-27T10:11:55Z",
+        "role": "user",
+        "text": "No heavy drinkers or smokers. Occasional is fine."
+    },
+    {
+        "id": "msg_069",
+        "timestamp": "2023-10-27T10:12:10Z",
+        "role": "consultant",
+        "text": "I'll mark moderate alcohol and occasional smoking as okay, but frequent drinking and heavy smoking out. What about their education or employment?"
+    },
+    {
+        "id": "msg_070",
+        "timestamp": "2023-10-27T10:12:25Z",
+        "role": "user",
+        "text": "They should at least have some college and be employed. I don't mind if they're a student, as long as they have some ambition."
+    },
+    {
+        "id": "msg_071",
+        "timestamp": "2023-10-27T10:12:40Z",
+        "role": "consultant",
+        "text": "Got it. Do they need to share your religious views?"
+    },
+    {
+        "id": "msg_072",
+        "timestamp": "2023-10-27T10:12:50Z",
+        "role": "user",
+        "text": "No, they can be anything, as long as they aren't super strict about it."
+    },
+    {
+        "id": "msg_073",
+        "timestamp": "2023-10-27T10:13:00Z",
+        "role": "consultant",
+        "text": "And their diet? Any restrictions?"
+    },
+    {
+        "id": "msg_074",
+        "timestamp": "2023-10-27T10:13:15Z",
+        "role": "user",
+        "text": "I'm an omnivore, but they can eat whatever. Doesn't matter to me."
+    },
+    {
+        "id": "msg_075",
+        "timestamp": "2023-10-27T10:13:25Z",
+        "role": "consultant",
+        "text": "Last couple of questions. Do they need to be willing to relocate?"
+    },
+    {
+        "id": "msg_076",
+        "timestamp": "2023-10-27T10:13:35Z",
+        "role": "user",
+        "text": "It'd be nice if they were open to it domestically, but it's not a dealbreaker. So, open to it."
+    },
+    {
+        "id": "msg_077",
+        "timestamp": "2023-10-27T10:13:50Z",
+        "role": "consultant",
+        "text": "Perfect. That gives us a really solid profile to start matching. I'll get this saved for you."
+    }
+]

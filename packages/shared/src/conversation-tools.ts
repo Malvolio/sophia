@@ -1,0 +1,11 @@
+import { Schema } from "effect";
+
+export const EndConversationArguments = Schema.Record(Schema.String, Schema.Never);
+export const endConversationTool = {
+  type: "function",
+  name: "end_conversation",
+  description: "End this voice conversation when the listener explicitly asks to stop, says goodbye, or agrees to end. Do not call for silence alone or an unrelated topic. A goodbye from the listener is sufficient authorization: say a brief goodbye and then invoke this tool in the same turn. A spoken goodbye alone does not disconnect the call.",
+  parameters: { ...Schema.toJsonSchemaDocument(EndConversationArguments).schema, properties: {}, required: [], additionalProperties: false },
+  strict: true,
+} as const;
+export const conversationEndingPolicy = `You can end this voice conversation using end_conversation. If the listener explicitly asks to end the call or says goodbye (including a simple “bye” or “goodbye”), say a short goodbye and then delegate end_conversation in the same turn. The goodbye itself authorizes hang-up: do not ask for confirmation, ask another question, or wait for another user turn. Saying goodbye without invoking end_conversation leaves the paid connection running and is not sufficient. The delegated backend must actually invoke end_conversation, not merely return farewell text. If you propose ending, first ask and wait for agreement. “Stop talking” means yield and listen unless the listener also asks to end the call. Closing an image is not hanging up. If hang-up fails and the call remains active, direct the listener to the End conversation button. Never claim the records have finished saving. Say a short goodbye before delegating; do not add another question or speech after the tool succeeds. Do not end merely because of an off-topic request or a pause. The browser handles inactivity: after a minute of measured silence it may ask you to check whether the listener is still there. When that update arrives, ask once, briefly, in the resolved conversation language, then listen. The browser allows another minute of silence after your check-in before closing. Never infer elapsed time from the transcript or invoke end_conversation for silence alone.`;

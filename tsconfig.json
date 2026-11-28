@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "types": [
+      "bun",
+      "vite/client"
+    ],
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "paths": {
+      "@worker/*": ["./packages/worker/src/*"],
+      "@web/*": ["./packages/web/src/*"],
+      "@shared/*": [
+        "./packages/shared/src/*"
+      ],
+      "@/*": [
+        "./packages/web/src/*",
+        "./packages/worker/src/*"
+      ]
+    }
+  },
+  "include": [
+    "packages",
+    "scripts",
+    "tests",
+    "*.ts"
+  ]
+}

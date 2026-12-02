@@ -143,3 +143,124 @@ accompany revocation. Other modes' access is preserved. The prospect row shares
 the auth user ID, is independent of Pitch and Match, and is owned by provisioning;
 Summarizer updates only prospect state and adds feedback. Regranting preserves
 state, feedback, and the provisioned description.
+
+## Telephone demo
+
+The implementation is behind `TELEPHONE_ENABLED=false` until provider configuration
+and live acceptance are complete. Browser sign-in does not require telephone settings.
+
+### Install and provision
+
+For an existing database, run the additive installation once:
+
+```sh
+bun run db:setup-telephone
+```
+
+Fresh `bun run db:setup` already includes the telephone tables. Existing databases
+must use the additive command. Provision the intended mode before granting telephone
+access. These example credentials are placeholders:
+
+```sh
+bun run auth:provision person@example.com "Person Name" --sophia true
+bun run telephone:admin grant person@example.com sophia +14155550123 01234567
+```
+
+The second command prompts invisibly for a six-digit passcode. Omit the final
+argument to generate an eight-digit access code. For noninteractive use, supply
+`TELEPHONE_PASSCODE` through the environment. `TELEPHONE_GENERATE_PASSCODE=true`
+generates a passcode and displays it once after a successful grant. Store the
+result securely. `grant` replaces the entry's credentials and contact number;
+use the following commands for individual changes:
+
+```sh
+bun run telephone:admin list
+bun run telephone:admin set-phone person@example.com sophia +84912345678
+bun run telephone:admin set-code person@example.com sophia 87654321
+bun run telephone:admin set-passcode person@example.com sophia
+bun run telephone:admin revoke person@example.com sophia
+bun run telephone:admin restore person@example.com sophia
+bun run telephone:admin unlock 87654321
+```
+
+`set-passcode` uses a hidden prompt or `TELEPHONE_PASSCODE`. Restoration requires
+active mode participation. Changes invalidate pending credential revisions, and
+running calls are rechecked on the controller's next alarm. `unlock` clears the
+access-code attempt counter; per-originating-number limits expire independently.
+Phone numbers are contact information. The access code selects both account and
+mode even when calling from another number.
+
+### Configure providers and deploy
+
+Supply the following settings in `.env` for Alchemy:
+
+```dotenv
+TELEPHONE_ENABLED=true
+TWILIO_ACCOUNT_SID=AC...
+TWILIO_AUTH_TOKEN=...
+TWILIO_PHONE_NUMBER=+14155550123
+OPENAI_PROJECT_ID=proj_...
+OPENAI_WEBHOOK_SECRET=whsec_...
+```
+
+`OPENAI_API_KEY` must belong to that project. Confirm GPT-Live SIP access is enabled.
+Alchemy derives `TELEPHONE_PUBLIC_URL` from the existing `webOrigin`; when exercising
+webhooks through a local HTTPS tunnel, set the tunnel's origin explicitly in the
+local environment. Signatures are verified against the exact public URL.
+
+Optional policy settings, with defaults:
+
+```dotenv
+TELEPHONE_MAX_CALL_SECONDS=1800
+TELEPHONE_MAX_ATTEMPTS=3
+TELEPHONE_ACCOUNT_ATTEMPTS=10
+TELEPHONE_CALLER_ATTEMPTS=20
+TELEPHONE_LOCK_SECONDS=900
+```
+
+Deploy through the existing `bun run deploy`. Alchemy provisions the SQLite-backed
+`TelephoneCall` Durable Object class and binding in the backend Worker.
+
+Configure a voice-capable Twilio number with these **POST** callbacks:
+
+| Setting | URL |
+|---|---|
+| Incoming voice webhook | `https://yente.online/api/telephone/incoming` |
+| Call status callback | `https://yente.online/api/telephone/status` |
+
+In the OpenAI project's webhook settings, subscribe to `live.transport.incoming`
+with `https://yente.online/api/telephone/openai`. Copy that webhook's signing secret
+into `OPENAI_WEBHOOK_SECRET`. This implementation uses Programmable Voice TwiML
+and `<Dial><Sip>` after authentication. Its generated SIP URI enables TLS and
+secure media and carries an opaque `x-yente-handoff` header. Verify that header
+arrives intact during the first live call. The legacy `live.call.incoming` webhook
+is also understood. Use this application as the sole call-acceptance handler.
+
+Provider references:
+
+- https://www.twilio.com/docs/voice/twiml/gather
+- https://www.twilio.com/docs/voice/twiml/sip
+- https://www.twilio.com/docs/voice/api/secure-media
+- https://developers.openai.com/api/docs/guides/voice-sip?api=live
+- https://developers.cloudflare.com/durable-objects/best-practices/websockets/
+
+### Verify and diagnose
+
+Run type-checking, normal tests, and the production build. Mocked telephone tests
+cover signatures, authentication gating, transcript replay, durable retry,
+controller replacement, final-event draining and tool continuation. Optional
+`TELEPHONE_TEST_DATABASE_URL` runs authentication integration tests against a
+**dedicated empty disposable database**, with no live AI or telephone calls.
+The suite creates its own schemas and deliberately fails if they already exist.
+
+Live acceptance must verify both speakers, correct/wrong codes, revocation, all
+three modes, two separate accounts, caller hang-up, agent hang-up, interruptions,
+and memory on a second call after summarization. Check that the farewell is audible
+before disconnecting. Automated tests do not establish voice quality or SIP access.
+
+Each controller stores an `incomplete` flag when capture is interrupted or the final
+session event is missing. Pending `segment:` entries remain in Durable Object
+storage after a database failure, with alarms retrying their delivery. The existing
+summary queue and dead-letter inspection procedures also apply to telephone calls.
+Never log webhook bodies on credential endpoints; treat provider callback diagnostics
+as credential-bearing. No authentication digits enter the consultation transcript.

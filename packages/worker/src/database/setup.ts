@@ -1,3 +1,4 @@
+import { setupTelephoneDatabase } from "./setup-telephone";
 import { setupSophiaDatabase } from "./setup-sophia";
 import { Effect } from "effect";
 import { SqlClient } from "effect/sql";
@@ -81,6 +82,7 @@ export const setupDatabase = Effect.gen(function* () {
     )`;
       yield* sql`CREATE INDEX feedback_pitchee ON pitch.feedback(pitchee_id)`;
       yield* setupSophiaDatabase;
+      yield* setupTelephoneDatabase;
     }),
   );
 });

@@ -1,3 +1,5 @@
+export { TelephoneCall } from "./telephone/controller";
+import { handleTelephoneRequest } from "./telephone/http";
 import { feedbackEmailCloudflare } from "./interview/sophia/email";
 import { reportFailure } from "@shared/diagnostics";
 import { Effect, Layer } from "effect";
@@ -10,7 +12,11 @@ import { consumeSummaryMessages, enqueueSummary, enqueueSummarySweep, summaryQue
 
 // Workers retain no database sockets across invocations; Hyperdrive pools upstream connections.
 export const handleRequest = (request: Request, bindings: unknown, onInsert: typeof TranscriptInserted.Service.notify = () => {}): Promise<Response> =>
-  new URL(request.url).pathname.startsWith("/api/auth/")
+  new URL(request.url).pathname.startsWith("/api/telephone/")
+    ? typeof bindings === "object" && bindings !== null && "TELEPHONE_ENABLED" in bindings && bindings.TELEPHONE_ENABLED === "true"
+      ? handleTelephoneRequest(request, bindings).catch(() => new Response("Telephone unavailable", { status: 503 }))
+      : Promise.resolve(new Response("Not found", { status: 404 }))
+    : new URL(request.url).pathname.startsWith("/api/auth/")
     ? Effect.runPromise(Effect.flatMap(Authentication, (auth) => auth.handle(request)).pipe(
       Effect.provide(authenticationLayer(bindings)),
       Effect.tapError(reportFailure("index")),

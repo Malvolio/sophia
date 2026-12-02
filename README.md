@@ -310,3 +310,11 @@ tests; `SOPHIA_UPGRADE_TEST_DATABASE_URL` enables the legacy schema upgrade test
 Each must point at a separate **fresh disposable PostGIS database**. Tests cover
 provisioning, state revisions, evidence ownership, append-only feedback and human
 responses, retry/concurrency behavior, and preservation of data during upgrades.
+
+## Telephone demo
+
+Twilio keypad authentication, GPT-Live SIP, and a per-call Durable Object are
+implemented behind `TELEPHONE_ENABLED`. See [telephone setup](AUTHENTICATION.md#telephone-demo)
+for the additive database installation, admin commands, provider callbacks, policy
+settings, and live acceptance checks. The live telephone demo was confirmed working on December 2, 2026. The full
+failure and recovery acceptance checks remain outstanding.

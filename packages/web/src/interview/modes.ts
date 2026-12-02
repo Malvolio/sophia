@@ -1,13 +1,13 @@
 import { SophiaIntroduction } from "./SophiaIntroduction";
 import { participantAccessError } from "@shared/participant";
-import { pitchOpeningInstruction } from "./pitch-opening";
+import { openingInstructions } from "@shared/openings";
 import type { InterviewModeName } from "@shared/interview";
 import type { InterviewMode } from "./types";
 import { PitchIntroduction } from "./PitchIntroduction";
 import { MatchIntroduction } from "./MatchIntroduction";
 export const InterviewModes: Record<InterviewModeName, InterviewMode> = {
  sophia: {
-  name: "Sophia", openingInstruction: "Speak first now. Follow the session's opening instruction and saved language preferences; welcome the user to a conversation about Sophia's architecture, then pause and listen.",
+  name: "Sophia", openingInstruction: openingInstructions.sophia,
   accessError: (user) => participantAccessError(user, "sophia"), Introduction: SophiaIntroduction, assistantLabel: "Sophia",
   idleLabel: "Conversations that build understanding", connectedLabel: "Connected · Listening", badge: "Architecture conversation",
   activeHint: "Explore the architecture, discuss your project, and share feedback.", footer: "An architecture you can talk to.", transcriptFilename: "sophia.txt",
@@ -16,7 +16,7 @@ export const InterviewModes: Record<InterviewModeName, InterviewMode> = {
   ],
  },
  pitch: {
-  name: "Pitch", openingInstruction: pitchOpeningInstruction,
+  name: "Pitch", openingInstruction: openingInstructions.pitch,
   accessError: (user) => participantAccessError(user, "pitch"), Introduction: PitchIntroduction, assistantLabel: "Project Yente",
   idleLabel: "An idea worth talking about", connectedLabel: "Connected", badge: "",
   activeHint: null, footer: null, transcriptFilename: "pitch.txt",
@@ -27,7 +27,7 @@ export const InterviewModes: Record<InterviewModeName, InterviewMode> = {
  },
  match: {
   name: "Match",
-  openingInstruction: "Speak first now in English. Naturally introduce yourself as an AI consultant who would like to learn about the person and what they hope to find in a partner. Welcome them with an open invitation to tell you a little about themselves, then pause and listen. For example: Hi, I'm your AI consultant. I'd love to get to know you and what you're looking for in a partner. Where would you like to begin?",
+  openingInstruction: openingInstructions.match,
   accessError: (user) => participantAccessError(user, "match"), Introduction: MatchIntroduction, assistantLabel: "Consultant",
   idleLabel: "A little space to get to know you", connectedLabel: "Connected · Listening", badge: "Voice experiment",
   activeHint: "The AI can listen and speak at the same time.", footer: "A conversation, not a questionnaire.", transcriptFilename: "match.txt",

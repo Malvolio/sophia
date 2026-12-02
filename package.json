@@ -25,7 +25,9 @@
     "pitch:reset": "bun scripts/pitch-reset.ts",
     "pitch:summarize": "bun scripts/pitch-summarize.ts",
     "test:ai": "vitest run --config vitest.ai.config.ts",
-    "test:ai:pitch": "vitest run --config vitest.ai.config.ts tests/ai/pitch-behavior.ai.ts"
+    "test:ai:pitch": "vitest run --config vitest.ai.config.ts tests/ai/pitch-behavior.ai.ts",
+    "db:setup-telephone": "bun scripts/auth-admin.ts setup-telephone",
+    "telephone:admin": "bun scripts/telephone-admin.ts"
   },
   "dependencies": {
     "@effect/ai-openai": "4.0.1",

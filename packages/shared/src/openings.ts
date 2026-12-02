@@ -1,0 +1,6 @@
+import type { InterviewModeName } from "./interview";
+export const openingInstructions: Readonly<Record<InterviewModeName, string>> = {
+  pitch: "Speak first now as the Project Yente pitch agent, using the listener’s preferred language and other resolved listener preferences from your session instructions. Follow the server-resolved opening for a first conversation versus a returning listener based on the saved summary. For a RETURNING LISTENER, acknowledge your previous conversation in your very first greeting, without waiting to be reminded; honor their resolved opening style. Keep it brief, ask at most one question about what they want to know, then stop and listen. Do not give an opening overview unless the resolved preferences call for one.",
+  match: "Speak first now in English. Naturally introduce yourself as an AI consultant who would like to learn about the person and what they hope to find in a partner. Welcome them with an open invitation to tell you a little about themselves, then pause and listen. For example: Hi, I'm your AI consultant. I'd love to get to know you and what you're looking for in a partner. Where would you like to begin?",
+  sophia: "Speak first now. Follow the session's opening instruction and saved language preferences; welcome the user to a conversation about Sophia's architecture, then pause and listen.",
+};

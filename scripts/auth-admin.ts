@@ -1,3 +1,4 @@
+import { setupTelephoneDatabase } from "../packages/worker/src/database/setup-telephone";
 import { upgradeSophiaDatabase, SophiaUpgradeError } from "../packages/worker/src/database/upgrade-sophia";
 import { setupSophiaDatabase } from "../packages/worker/src/database/setup-sophia";
 import { MatchSetupError, setupMatchDatabase } from "../packages/worker/src/database/setup-match";
@@ -50,7 +51,7 @@ const provision = Command.make("provision", {
 const command = Command.make("auth-admin").pipe(
   Command.withDescription("Set up database schemas and provision participants."),
   Command.withSubcommands([
-    Command.make("setup", {}, () => administer(setupDatabase, "Fresh auth, match, pitch, sophia, and interview schemas created.")).pipe(
+    Command.make("setup", {}, () => administer(setupDatabase, "Fresh auth, match, pitch, sophia, interview, and telephone tables created.")).pipe(
       Command.withDescription("Create fresh auth, match, pitch, sophia, and interview schemas."),
     ),
     Command.make("setup-match", {}, () => administer(setupMatchDatabase, "Match domain tables installed; existing data preserved.")).pipe(
@@ -62,6 +63,7 @@ const command = Command.make("auth-admin").pipe(
     Command.make("upgrade-sophia", {}, () => administer(upgradeSophiaDatabase, "Sophia upgraded to prospect and revisioned prospect_state; feedback preserved.")).pipe(
       Command.withDescription("Upgrade Sophia to prospect and revisioned prospect_state, preserving feedback."),
     ),
+    Command.make("setup-telephone", {}, () => administer(setupTelephoneDatabase, "Telephone tables installed; existing data preserved.")),
     provision,
   ]),
 );

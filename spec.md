@@ -50,7 +50,7 @@ This is a conceptual signature; implementation includes typed errors, injected s
 
 The schema determines the persistence function's input type. Results cross the heterogeneous registry as untrusted JSON and are strictly decoded with the selected mode's schema before its typed writer is called. Malformed JSON, wrong field types, and unknown properties fail without applying updates. No assertion or universal union of Pitch and Match fields substitutes for validation.
 
-Definitions are split by execution environment: **Shared** owns the mode identifier schema and common mode participation policy. **Worker** owns prompt preparation, results schemas, and persistence. **Web** owns its mode interface and registry, including labels, opening instructions, presentation, and demo behavior. The Worker does not import Web mode definitions. Server prompts, private context, and database capabilities do not enter the browser bundle. Dependencies are injected with Effect services and Layers.
+Definitions are split by execution environment: **Shared** owns the mode identifier schema, common mode participation policy, and opening instructions. **Worker** owns prompt preparation, results schemas, and persistence. **Web** owns its mode interface and registry, including labels, presentation, and demo behavior. The Worker does not import Web mode definitions. Server prompts, private context, and database capabilities do not enter the browser bundle. Dependencies are injected with Effect services and Layers.
 
 Information segregation and the choice of what feeds into a later Consultation remain the responsibility of each mode's functions and domain capabilities. Interviewing has no separate public/private memory model. The information-access requirements elsewhere in this specification still apply.
 
@@ -631,3 +631,58 @@ nonempty legacy state blocks the upgrade without altering data.
 ### Sign-in form implementation
 
 The email/password sign-in form uses controlled React fields and Effect Schema validation, with decoded passwords represented by `Redacted`. This is an explicit application-specific exception to LCS §3.3: do not add Effect Form for these two fields. Preserve email on retry and clear the password after authentication attempts.
+
+### Telephone consultations
+
+Telephone consultations use Twilio Programmable Voice for keypad authentication,
+then GPT-Live SIP for audio and a server-owned sideband WebSocket for events.
+This extends §3 with a telephone transport. The browser's WebRTC transport remains
+supported. Shared mode opening instructions are now owned by Shared; Web retains
+presentation and browser demo behavior.
+
+A caller enters an eight-digit access code and a six-digit passcode. Codes are
+strings, preserving leading zeros. The access code selects a user and interview
+mode; the stored telephone number is contact information and does not restrict
+which number may call. An active `auth.telephone_access` row and active mode
+participation are both required. Passcodes are salted password hashes. Codes,
+passcodes, and authentication exchanges are excluded from Consultant context and
+consultation transcripts. Administration can grant, revoke, restore, change the
+contact number, rotate either code, list access, and clear an access-code lockout.
+
+Defaults are three attempts per call, ten PIN attempts per access code and twenty
+access-code submissions per originating number in fifteen minutes. These limits
+are enforced in shared PostgreSQL state before password verification. Per-call
+state expires for authentication after five minutes. Revocation and credential
+changes fence pending authentication and handoff state through a credential
+revision. Active controllers recheck authorization on their recovery alarm.
+
+Successful authentication produces a random, single-use, sixty-second SIP handoff
+token. The server binds it atomically to one OpenAI session, while allowing retries
+for that same session. Provider signatures are verified before processing inputs.
+The incoming OpenAI webhook must present the validated handoff before private
+context is prepared. Caller metadata does not establish authorization.
+
+One SQLite-backed Durable Object per Twilio call owns session setup, the sideband,
+greeting, telephone tools, transcript persistence and finalization. It stores each
+received transcript event durably under its own key, retaining stable row UUIDs
+and sequence numbers for database retries. Existing transcript storage accepts
+these single-event rows. Five-second alarms flush pending rows, recheck access,
+and recover interrupted setup or connections. Each write and conversation closure
+notifies the existing summary queue; summarization remains isolated by user/mode.
+
+Only `end_conversation` is supplied on the telephone channel. Shared inactivity
+logic is driven by measured reflected PCM audio; unavailable measurements disable
+silence-based termination. Audio samples are used transiently for activity
+measurement. The default maximum call duration is thirty minutes. After requesting
+hang-up, the controller drains events until `session.closed` or a fifteen-second
+finalization deadline. Interrupted capture and missing finalization are recorded
+as incomplete in controller state. A sideband reattachment can recover only the
+provider's short replay window, so complete capture after a disconnection cannot
+be guaranteed. Actual farewell playback and SIP interoperability require a live
+acceptance call.
+
+Telephone setup is additive (`db:setup-telephone`); fresh setup includes it.
+`TELEPHONE_ENABLED` defaults to false, and telephone credentials are optional for
+the browser deployment. Alchemy owns the Durable Object namespace and migration.
+Telephone attempt counters and call-association rows are operational bookkeeping,
+separate from summarizer-owned revisioned domain records.
